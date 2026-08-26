@@ -29,6 +29,10 @@
       h1 { max-width: 630px; margin: 16px 0 20px; font-size: clamp(3.2rem, 7.1vw, 6.1rem); line-height: .93; letter-spacing: -.072em; }
       h1 em { color: var(--ink-soft); font-style: normal; }
       .intro { max-width: 530px; margin: 0; color: var(--ink-soft); font-size: 1.13rem; }
+      .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 28px; }
+      .try-button { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: var(--white); font-weight: 800; text-decoration: none; box-shadow: 0 10px 22px rgba(16,43,49,.18); transition: transform .18s ease, background .18s ease; }
+      .try-button:hover { background: var(--ink-soft); transform: translateY(-2px); }
+      .trial-note { color: var(--ink-soft); font-size: .9rem; font-weight: 650; }
       .mini-note { margin-top: 26px; color: var(--ink-soft); font-size: .88rem; }
       .snapshot { position: relative; overflow: hidden; border-radius: 27px; padding: 24px; background: var(--ink); color: var(--white); box-shadow: 0 26px 60px rgba(16, 43, 49, .2); transform: rotate(2deg); }
       .snapshot::after { content: ""; position: absolute; width: 250px; height: 250px; right: -100px; top: -110px; border: 44px solid var(--lime); border-radius: 50%; opacity: .96; }
@@ -68,103 +72,10 @@
           <div class="eyebrow">Financial clarity</div>
           <h1>Your bank shows your <em>past.</em> Dollaree shows your future.</h1>
           <p class="intro"><strong>Futuree View</strong> helps you see your cash flow before it becomes a problem: what you start with, what comes in, what goes out, and where you will land.</p>
-          <p class="mini-note">Built for deliberate decisions, not guesswork.</p>
-        </div>
-
-        <div class="snapshot" aria-label="Example cash-flow snapshot">
-          <div class="snapshot-top"><span>Futuree View · Before it becomes a problem</span><strong>Next 7 days</strong></div>
-          <div class="amount">$2,840 <span>available today</span></div>
-          <div class="days">
-            <div class="day"><small>MON</small><span>Income + expenses</span><b>$2,630</b></div>
-            <div class="day"><small>TUE</small><span>Recurring payment</span><b>$2,495</b></div>
-            <div class="day negative"><small>WED</small><span>Upcoming bill</span><b>$2,110</b></div>
+          <div class="hero-actions">
+            <a class="try-button" href="https://app.dollaree.com/">Start your 30-day free trial</a>
+            <span class="trial-note">No credit card required.</span>
           </div>
-        </div>
-      </section>
-
-      <section class="principle">
-        <p><strong>Your money deserves context.</strong> Dollaree helps you turn everyday transactions and recurring bills into a simple, forward-looking cash-flow picture.</p>
-      </section>
-
-      <section class="links" aria-label="Dollaree information">
-        <a class="card" href="privacy.html"><b>Privacy Policy</b><span>How we handle data during the beta.</span></a>
-        <a class="card" href="support.html"><b>Support</b><span>Questions, feedback, and beta support.</span></a>
-      </section>
-
-      <footer><span>© 2026 Dollaree</span><span>Financial clarity, day by day.</span></footer>
-    </main>
-  </body>
-</html>
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Your bank shows your past. Dollaree shows your future.">
-    <title>Dollaree — Your bank shows your past. Dollaree shows your future.</title>
-    <style>
-      :root {
-        --ink: #102b31;
-        --ink-soft: #24434a;
-        --paper: #f7f6f1;
-        --white: #ffffff;
-        --lime: #d8ed72;
-        --mint: #62d1ae;
-        --coral: #fa8d76;
-        --line: rgba(16, 43, 49, .13);
-      }
-      * { box-sizing: border-box; }
-      body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-      .shell { max-width: 1120px; margin: 0 auto; padding: 24px; }
-      header { display: flex; align-items: center; justify-content: space-between; }
-      .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 1.2rem; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
-      .mark { width: 34px; height: 34px; }
-      .beta { border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; font-size: .72rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
-      .hero { display: grid; grid-template-columns: 1.03fr .97fr; gap: clamp(36px, 7vw, 88px); align-items: center; padding: clamp(72px, 11vw, 142px) 0 86px; }
-      .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-soft); font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-      .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); }
-      h1 { max-width: 630px; margin: 16px 0 20px; font-size: clamp(3.2rem, 7.1vw, 6.1rem); line-height: .93; letter-spacing: -.072em; }
-      h1 em { color: var(--ink-soft); font-style: normal; }
-      .intro { max-width: 530px; margin: 0; color: var(--ink-soft); font-size: 1.13rem; }
-      .mini-note { margin-top: 26px; color: var(--ink-soft); font-size: .88rem; }
-      .snapshot { position: relative; overflow: hidden; border-radius: 27px; padding: 24px; background: var(--ink); color: var(--white); box-shadow: 0 26px 60px rgba(16, 43, 49, .2); transform: rotate(2deg); }
-      .snapshot::after { content: ""; position: absolute; width: 250px; height: 250px; right: -100px; top: -110px; border: 44px solid var(--lime); border-radius: 50%; opacity: .96; }
-      .snapshot-top { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; color: #dce6e2; font-size: .83rem; }
-      .snapshot-top strong { color: white; }
-      .amount { position: relative; z-index: 1; margin: 32px 0 26px; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; letter-spacing: -.065em; }
-      .amount span { color: var(--lime); font-size: .98rem; font-weight: 700; letter-spacing: 0; }
-      .days { position: relative; z-index: 1; display: grid; gap: 9px; }
-      .day { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 10px; padding: 11px 12px; border-radius: 13px; background: rgba(255,255,255,.09); font-size: .8rem; }
-      .day b { color: var(--lime); }
-      .day.negative b { color: var(--coral); }
-      .day small { color: #bfcfca; }
-      .principle { padding: 26px 0 70px; border-top: 1px solid var(--line); }
-      .principle p { max-width: 760px; margin: 0; color: var(--ink-soft); font-size: clamp(1.3rem, 2.5vw, 2rem); line-height: 1.24; letter-spacing: -.035em; }
-      .principle strong { color: var(--ink); }
-      .links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding-bottom: 30px; }
-      .card { display: block; min-height: 145px; padding: 22px; border: 1px solid var(--line); border-radius: 19px; background: var(--white); color: var(--ink); text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
-      .card:hover { box-shadow: 0 12px 30px rgba(16,43,49,.10); transform: translateY(-3px); }
-      .card b { display: block; margin-bottom: 8px; font-size: 1.15rem; letter-spacing: -.03em; }
-      .card span { color: var(--ink-soft); }
-      footer { display: flex; justify-content: space-between; padding: 23px 0 7px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: .78rem; }
-      @media (max-width: 760px) { .shell { padding: 18px; } .hero { grid-template-columns: 1fr; padding: 70px 0 58px; } .snapshot { max-width: 480px; transform: none; } .links { grid-template-columns: 1fr; } }
-    </style>
-  </head>
-  <body>
-    <main class="shell">
-      <header>
-        <a class="brand" href="index.html" aria-label="Dollaree home">
-          <svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><path fill="#102b31" d="M3 18C3 8.6 9.8 3 18 3s15 5.6 15 15-6.8 15-15 15S3 27.4 3 18Z"/><path fill="#d8ed72" d="M12 10h6.6c5 0 8.4 3.1 8.4 8s-3.4 8-8.4 8H12V10Zm6.4 4.1h-2v7.8h2c2.6 0 4.2-1.5 4.2-3.9s-1.6-3.9-4.2-3.9Z"/></svg>
-          Dollaree
-        </a>
-        <span class="beta">Private beta</span>
-      </header>
-
-      <section class="hero">
-        <div>
-          <div class="eyebrow">Financial clarity</div>
-          <h1>Your bank shows your <em>past.</em> Dollaree shows your future.</h1>
-          <p class="intro"><strong>Futuree View</strong> helps you see your cash flow before it becomes a problem: what you start with, what comes in, what goes out, and where you will land.</p>
           <p class="mini-note">Built for deliberate decisions, not guesswork.</p>
         </div>
 
