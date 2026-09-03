@@ -23,6 +23,12 @@
       .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-size: 1.2rem; font-weight: 800; letter-spacing: -.04em; text-decoration: none; }
       .mark { width: 34px; height: 34px; }
       .beta { border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; font-size: .72rem; font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+      .header-right { display: flex; align-items: center; gap: 16px; }
+      .home-link { color: var(--ink-soft); font-size: .88rem; font-weight: 750; text-decoration: none; }
+      .home-link:hover { color: var(--ink); }
+      .language { display: inline-flex; overflow: hidden; border: 1px solid var(--line); border-radius: 999px; background: var(--white); }
+      .language a { padding: 5px 8px; color: var(--ink-soft); font-size: .72rem; font-weight: 850; letter-spacing: .04em; text-decoration: none; }
+      .language a[aria-current="true"] { background: var(--ink); color: var(--white); }
       .hero { display: grid; grid-template-columns: 1.03fr .97fr; gap: clamp(36px, 7vw, 88px); align-items: center; padding: clamp(72px, 11vw, 142px) 0 86px; }
       .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-soft); font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
       .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); }
@@ -48,13 +54,24 @@
       .principle { padding: 26px 0 70px; border-top: 1px solid var(--line); }
       .principle p { max-width: 760px; margin: 0; color: var(--ink-soft); font-size: clamp(1.3rem, 2.5vw, 2rem); line-height: 1.24; letter-spacing: -.035em; }
       .principle strong { color: var(--ink); }
+      .sales-section { padding: 14px 0 70px; }
+      .section-kicker { color: var(--ink-soft); font-size: .78rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+      .sales-section h2 { max-width: 710px; margin: 9px 0 28px; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1; letter-spacing: -.055em; }
+      .benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .benefit { min-height: 210px; padding: 24px; border: 1px solid var(--line); border-radius: 19px; background: var(--white); }
+      .benefit-number { color: var(--mint); font-size: .8rem; font-weight: 850; letter-spacing: .09em; }
+      .benefit h3 { margin: 12px 0 7px; font-size: 1.15rem; letter-spacing: -.03em; }
+      .benefit p { margin: 0; color: var(--ink-soft); font-size: .93rem; }
+      .offer { display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; margin: 0 0 68px; padding: 32px; border-radius: 24px; background: var(--lime); }
+      .offer h2 { max-width: 660px; margin: 4px 0 8px; font-size: clamp(1.9rem, 3.7vw, 3rem); line-height: 1; letter-spacing: -.055em; }
+      .offer p { max-width: 620px; margin: 0; color: var(--ink-soft); }
       .links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding-bottom: 30px; }
       .card { display: block; min-height: 145px; padding: 22px; border: 1px solid var(--line); border-radius: 19px; background: var(--white); color: var(--ink); text-decoration: none; transition: transform .18s ease, box-shadow .18s ease; }
       .card:hover { box-shadow: 0 12px 30px rgba(16,43,49,.10); transform: translateY(-3px); }
       .card b { display: block; margin-bottom: 8px; font-size: 1.15rem; letter-spacing: -.03em; }
       .card span { color: var(--ink-soft); }
       footer { display: flex; justify-content: space-between; padding: 23px 0 7px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: .78rem; }
-      @media (max-width: 760px) { .shell { padding: 18px; } .hero { grid-template-columns: 1fr; padding: 70px 0 58px; } .snapshot { max-width: 480px; transform: none; } .links { grid-template-columns: 1fr; } }
+      @media (max-width: 760px) { .shell { padding: 18px; } .hero { grid-template-columns: 1fr; padding: 70px 0 58px; } .snapshot { max-width: 480px; transform: none; } .links, .benefits { grid-template-columns: 1fr; } .offer { grid-template-columns: 1fr; gap: 18px; } .header-right .home-link { display:none; } }
     </style>
   </head>
   <body>
@@ -64,42 +81,78 @@
           <svg class="mark" viewBox="0 0 36 36" aria-hidden="true"><path fill="#102b31" d="M3 18C3 8.6 9.8 3 18 3s15 5.6 15 15-6.8 15-15 15S3 27.4 3 18Z"/><path fill="#d8ed72" d="M12 10h6.6c5 0 8.4 3.1 8.4 8s-3.4 8-8.4 8H12V10Zm6.4 4.1h-2v7.8h2c2.6 0 4.2-1.5 4.2-3.9s-1.6-3.9-4.2-3.9Z"/></svg>
           Dollaree
         </a>
-        <span class="beta">Private beta</span>
+        <div class="header-right"><a class="home-link" id="home-link" href="home.html">Home</a><nav class="language" aria-label="Language"><a href="?lang=en" data-language="en">EN</a><a href="?lang=pt" data-language="pt">PT</a><a href="?lang=es" data-language="es">ES</a></nav><span class="beta" id="beta">Private beta</span></div>
       </header>
 
       <section class="hero">
         <div>
-          <div class="eyebrow">Financial clarity</div>
-          <h1>Your bank shows your <em>past.</em> Dollaree shows your future.</h1>
-          <p class="intro"><strong>Futuree View</strong> helps you see your cash flow before it becomes a problem: what you start with, what comes in, what goes out, and where you will land.</p>
+          <div class="eyebrow" id="eyebrow">Financial clarity</div>
+          <h1 id="hero-title">Your bank shows your <em>past.</em> Dollaree shows your future.</h1>
+          <p class="intro" id="intro"><strong>Futuree View</strong> helps you see your cash flow before it becomes a problem: what you start with, what comes in, what goes out, and where you will land.</p>
           <div class="hero-actions">
-            <a class="try-button" href="https://app.dollaree.com/">Start your 30-day free trial</a>
-            <span class="trial-note">No credit card required.</span>
+            <a class="try-button" id="hero-cta" href="https://app.dollaree.com/">Start your 30-day free trial</a>
+            <span class="trial-note" id="trial-note">No credit card required.</span>
           </div>
-          <p class="mini-note">Built for deliberate decisions, not guesswork.</p>
+          <p class="mini-note" id="mini-note">Built for deliberate decisions, not guesswork.</p>
         </div>
 
         <div class="snapshot" aria-label="Example cash-flow snapshot">
-          <div class="snapshot-top"><span>Futuree View · Before it becomes a problem</span><strong>Next 7 days</strong></div>
-          <div class="amount">$2,840 <span>available today</span></div>
+          <div class="snapshot-top"><span id="snapshot-label">Futuree View · Before it becomes a problem</span><strong id="next-days">Next 7 days</strong></div>
+          <div class="amount">$2,840 <span id="available">available today</span></div>
           <div class="days">
-            <div class="day"><small>MON</small><span>Income + expenses</span><b>$2,630</b></div>
-            <div class="day"><small>TUE</small><span>Recurring payment</span><b>$2,495</b></div>
-            <div class="day negative"><small>WED</small><span>Upcoming bill</span><b>$2,110</b></div>
+            <div class="day"><small id="day-1">MON</small><span id="flow-1">Income + expenses</span><b>$2,630</b></div>
+            <div class="day"><small id="day-2">TUE</small><span id="flow-2">Recurring payment</span><b>$2,495</b></div>
+            <div class="day negative"><small id="day-3">WED</small><span id="flow-3">Upcoming bill</span><b>$2,110</b></div>
           </div>
         </div>
       </section>
 
       <section class="principle">
-        <p><strong>Your money deserves context.</strong> Dollaree helps you turn everyday transactions and recurring bills into a simple, forward-looking cash-flow picture.</p>
+        <p id="principle"><strong>Your money deserves context.</strong> Dollaree helps you turn everyday transactions and recurring bills into a simple, forward-looking cash-flow picture.</p>
+      </section>
+
+      <section class="sales-section" aria-labelledby="benefits-title">
+        <div class="section-kicker" id="benefits-kicker">Built for real life</div>
+        <h2 id="benefits-title">Know what your money will do before it does it.</h2>
+        <div class="benefits">
+          <article class="benefit"><div class="benefit-number">01 · FUTUREE VIEW</div><h3 id="benefit-1-title">See your next days clearly.</h3><p id="benefit-1-copy">Starting balance, money in, money out and the closing balance — day by day, before the pressure arrives.</p></article>
+          <article class="benefit"><div class="benefit-number">02 · RECURRING FLOW</div><h3 id="benefit-2-title">Make recurring life predictable.</h3><p id="benefit-2-copy">Rent, salary, bills and subscriptions can follow the schedule that actually matches your life.</p></article>
+          <article class="benefit"><div class="benefit-number">03 · GOALS & REPORTS</div><h3 id="benefit-3-title">Turn awareness into progress.</h3><p id="benefit-3-copy">Protect your goals, review any period and export a clear cash-flow report whenever you need one.</p></article>
+        </div>
+      </section>
+
+      <section class="offer" aria-label="Dollaree beta offer">
+        <div><div class="section-kicker" id="offer-kicker">Private beta access</div><h2 id="offer-title">Try Dollaree free for 30 days.</h2><p id="offer-copy">No credit card. Start with your real accounts, then decide whether the clarity changes the way you plan.</p></div>
+        <a class="try-button" id="offer-cta" href="https://app.dollaree.com/">Start free now</a>
       </section>
 
       <section class="links" aria-label="Dollaree information">
-        <a class="card" href="privacy.html"><b>Privacy Policy</b><span>How we handle data during the beta.</span></a>
-        <a class="card" href="support.html"><b>Support</b><span>Questions, feedback, and beta support.</span></a>
+        <a class="card" href="home.html"><b id="home-card-title">Dollaree Home</b><span id="home-card-copy">Explore the product and its core experience.</span></a>
+        <a class="card" href="privacy.html"><b id="privacy-title">Privacy Policy</b><span id="privacy-copy">How we handle data during the beta.</span></a>
+        <a class="card" href="support.html"><b id="support-title">Support</b><span id="support-copy">Questions, feedback, and beta support.</span></a>
       </section>
 
-      <footer><span>© 2026 Dollaree</span><span>Financial clarity, day by day.</span></footer>
+      <footer><span>© 2026 Dollaree</span><span id="footer-copy">Financial clarity, day by day.</span></footer>
     </main>
+    <script>
+      const language = new URLSearchParams(location.search).get('lang') || 'en';
+      const translations = {
+        en: { title:'Dollaree — Your bank shows your past. Dollaree shows your future.', description:'Your bank shows your past. Dollaree shows your future.', home:'Home', beta:'Private beta', eyebrow:'Financial clarity', hero:'Your bank shows your <em>past.</em> Dollaree shows your future.', intro:'<strong>Futuree View</strong> helps you see your cash flow before it becomes a problem: what you start with, what comes in, what goes out, and where you will land.', cta:'Start your 30-day free trial', trial:'No credit card required.', mini:'Built for deliberate decisions, not guesswork.', snapshot:'Futuree View · Before it becomes a problem', next:'Next 7 days', available:'available today', days:['MON','TUE','WED'], flows:['Income + expenses','Recurring payment','Upcoming bill'], principle:'<strong>Your money deserves context.</strong> Dollaree helps you turn everyday transactions and recurring bills into a simple, forward-looking cash-flow picture.', kicker:'Built for real life', benefits:'Know what your money will do before it does it.', bTitles:['See your next days clearly.','Make recurring life predictable.','Turn awareness into progress.'], bCopy:['Starting balance, money in, money out and the closing balance — day by day, before the pressure arrives.','Rent, salary, bills and subscriptions can follow the schedule that actually matches your life.','Protect your goals, review any period and export a clear cash-flow report whenever you need one.'], offerKicker:'Private beta access', offerTitle:'Try Dollaree free for 30 days.', offerCopy:'No credit card. Start with your real accounts, then decide whether the clarity changes the way you plan.', offerCta:'Start free now', homeCard:'Dollaree Home', homeCopy:'Explore the product and its core experience.', privacy:'Privacy Policy', privacyCopy:'How we handle data during the beta.', support:'Support', supportCopy:'Questions, feedback, and beta support.', footer:'Financial clarity, day by day.' },
+        pt: { title:'Dollaree — Seu banco mostra o passado. A Dollaree mostra o futuro.', description:'Seu banco mostra o passado. A Dollaree mostra o futuro.', home:'Início', beta:'Beta privado', eyebrow:'Clareza financeira', hero:'Seu banco mostra o <em>passado.</em> A Dollaree mostra o futuro.', intro:'A <strong>Futuree View</strong> ajuda você a enxergar seu fluxo de caixa antes que ele se torne um problema: o saldo inicial, as entradas, as saídas e onde você vai chegar.', cta:'Comece seu teste grátis de 30 dias', trial:'Sem cartão de crédito.', mini:'Feita para decisões conscientes, não para adivinhações.', snapshot:'Futuree View · Antes de se tornar um problema', next:'Próximos 7 dias', available:'disponível hoje', days:['SEG','TER','QUA'], flows:['Entradas + saídas','Pagamento recorrente','Conta a vencer'], principle:'<strong>Seu dinheiro merece contexto.</strong> A Dollaree transforma lançamentos do dia a dia e contas recorrentes em uma visão simples e futura do seu fluxo de caixa.', kicker:'Feita para a vida real', benefits:'Entenda o que seu dinheiro vai fazer antes que ele faça.', bTitles:['Enxergue os próximos dias.','Torne a vida recorrente previsível.','Transforme consciência em progresso.'], bCopy:['Saldo inicial, dinheiro que entra, dinheiro que sai e saldo final — dia após dia, antes da pressão chegar.','Aluguel, salário, contas e assinaturas podem seguir o calendário que realmente combina com a sua vida.','Proteja suas metas, analise qualquer período e exporte um relatório claro quando precisar.'], offerKicker:'Acesso beta privado', offerTitle:'Experimente a Dollaree grátis por 30 dias.', offerCopy:'Sem cartão. Comece com suas contas reais e veja se a clareza muda a forma como você se planeja.', offerCta:'Começar grátis', homeCard:'Dollaree Início', homeCopy:'Explore o produto e sua experiência principal.', privacy:'Política de privacidade', privacyCopy:'Como tratamos seus dados durante o beta.', support:'Suporte', supportCopy:'Dúvidas, feedback e suporte para o beta.', footer:'Clareza financeira, dia após dia.' },
+        es: { title:'Dollaree — Tu banco muestra el pasado. Dollaree muestra tu futuro.', description:'Tu banco muestra el pasado. Dollaree muestra tu futuro.', home:'Inicio', beta:'Beta privado', eyebrow:'Claridad financiera', hero:'Tu banco muestra el <em>pasado.</em> Dollaree muestra tu futuro.', intro:'<strong>Futuree View</strong> te ayuda a ver tu flujo de efectivo antes de que se convierta en un problema: con qué empiezas, qué entra, qué sale y dónde terminarás.', cta:'Comienza tu prueba gratuita de 30 días', trial:'No se requiere tarjeta de crédito.', mini:'Creada para decisiones conscientes, no para adivinar.', snapshot:'Futuree View · Antes de que se convierta en un problema', next:'Próximos 7 días', available:'disponible hoy', days:['LUN','MAR','MIÉ'], flows:['Ingresos + gastos','Pago recurrente','Factura próxima'], principle:'<strong>Tu dinero merece contexto.</strong> Dollaree transforma las transacciones diarias y las facturas recurrentes en una visión sencilla y futura de tu flujo de efectivo.', kicker:'Hecha para la vida real', benefits:'Sabe qué hará tu dinero antes de que lo haga.', bTitles:['Ve tus próximos días con claridad.','Haz predecible la vida recurrente.','Convierte la conciencia en progreso.'], bCopy:['Saldo inicial, dinero que entra, dinero que sale y saldo final — día a día, antes de que llegue la presión.','Alquiler, salario, facturas y suscripciones pueden seguir el calendario que de verdad encaja con tu vida.','Protege tus metas, revisa cualquier período y exporta un informe claro cuando lo necesites.'], offerKicker:'Acceso beta privado', offerTitle:'Prueba Dollaree gratis durante 30 días.', offerCopy:'Sin tarjeta. Comienza con tus cuentas reales y decide si la claridad cambia tu manera de planificar.', offerCta:'Comenzar gratis', homeCard:'Inicio de Dollaree', homeCopy:'Explora el producto y su experiencia principal.', privacy:'Política de privacidad', privacyCopy:'Cómo manejamos los datos durante el beta.', support:'Soporte', supportCopy:'Preguntas, comentarios y soporte de beta.', footer:'Claridad financiera, día a día.' }
+      };
+      const copy = translations[language] || translations.en;
+      document.documentElement.lang = language;
+      document.title = copy.title;
+      document.querySelector('meta[name="description"]').content = copy.description;
+      const text = (id, value) => document.getElementById(id).textContent = value;
+      const html = (id, value) => document.getElementById(id).innerHTML = value;
+      text('home-link', copy.home); text('beta', copy.beta); text('eyebrow', copy.eyebrow); html('hero-title', copy.hero); html('intro', copy.intro); text('hero-cta', copy.cta); text('trial-note', copy.trial); text('mini-note', copy.mini); text('snapshot-label', copy.snapshot); text('next-days', copy.next); text('available', copy.available); text('principle', ''); html('principle', copy.principle); text('benefits-kicker', copy.kicker); text('benefits-title', copy.benefits); text('offer-kicker', copy.offerKicker); text('offer-title', copy.offerTitle); text('offer-copy', copy.offerCopy); text('offer-cta', copy.offerCta); text('home-card-title', copy.homeCard); text('home-card-copy', copy.homeCopy); text('privacy-title', copy.privacy); text('privacy-copy', copy.privacyCopy); text('support-title', copy.support); text('support-copy', copy.supportCopy); text('footer-copy', copy.footer);
+      copy.days.forEach((value, index) => text(`day-${index + 1}`, value));
+      copy.flows.forEach((value, index) => text(`flow-${index + 1}`, value));
+      copy.bTitles.forEach((value, index) => text(`benefit-${index + 1}-title`, value));
+      copy.bCopy.forEach((value, index) => text(`benefit-${index + 1}-copy`, value));
+      document.querySelectorAll('[data-language]').forEach(link => link.setAttribute('aria-current', String(link.dataset.language === language)));
+    </script>
   </body>
 </html>
